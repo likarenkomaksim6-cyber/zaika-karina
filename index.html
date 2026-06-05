@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -14,80 +15,75 @@
 
 body{
     font-family:Arial,sans-serif;
-    background:linear-gradient(135deg,#ffffff,#ffe6ea);
+    background:linear-gradient(135deg,#fff,#ffe6ea);
     color:#333;
     overflow-x:hidden;
+    min-height:100vh;
 }
 
 header{
     text-align:center;
-    padding:50px 20px;
+    padding:60px 20px;
 }
 
 h1{
-    font-size:2.3rem;
+    font-size:2.5rem;
+    margin-bottom:10px;
 }
 
 .subtitle{
-    margin-top:10px;
-    font-size:1.1rem;
+    font-size:1.2rem;
 }
 
 .card{
-    background:white;
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(10px);
     margin:15px;
-    padding:20px;
+    padding:25px;
     border-radius:20px;
-    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    transition:0.3s;
 }
 
-.gallery{
-    display:flex;
-    flex-direction:column;
-    gap:15px;
-}
-
-.gallery img{
-    width:100%;
-    border-radius:15px;
+.card:hover{
+    transform:translateY(-5px);
 }
 
 .btn{
-    display:block;
     width:100%;
     border:none;
-    background:#a00028;
+    background:linear-gradient(45deg,#ff4d6d,#a00028);
     color:white;
     padding:15px;
     border-radius:12px;
     font-size:18px;
     cursor:pointer;
+    margin-top:10px;
 }
 
 .btn:hover{
     opacity:0.9;
 }
 
-.heart{
-    position:fixed;
-    color:#ff4d6d;
-    animation:fall 6s linear infinite;
-    pointer-events:none;
-}
-
-@keyframes fall{
-    from{
-        transform:translateY(-100px);
-    }
-    to{
-        transform:translateY(110vh);
-    }
-}
-
 .counter{
-    font-size:1.2rem;
+    font-size:1.3rem;
     text-align:center;
     margin-top:10px;
+    font-weight:bold;
+}
+
+ul{
+    padding-left:20px;
+}
+
+li{
+    margin:8px 0;
+}
+
+.heart{
+    position:fixed;
+    pointer-events:none;
+    z-index:999;
 }
 </style>
 </head>
@@ -95,38 +91,35 @@ h1{
 
 <header>
     <h1>❤️ Моя Зайка Карина ❤️</h1>
-    <p class="subtitle">От Саши для Зайки 🥰</p>
+    <p class="subtitle">От Саши для самой лучшей 🥰</p>
 </header>
 
 <div class="card">
     <h2>🤍 О Карине</h2>
     <p>
         Карина — особенная девушка.
-        Она любит белый цвет, бордовые розы 🌹
-        и мотоциклы 🏍️.
+        Она любит белый цвет, бордовые розы 🌹,
+        мотоциклы 🏍️ и умеет делать дни лучше.
     </p>
 </div>
 
 <div class="card">
-    <h2>📸 Галерея</h2>
-
-    <div class="gallery">
-        <img src="photo1.jpg" alt="">
-        <img src="photo2.jpg" alt="">
-        <img src="photo3.jpg" alt="">
-    </div>
+    <h2>💌 Послание</h2>
+    <p>
+        Спасибо, что ты есть в моей жизни.
+        Каждый день рядом с тобой становится лучше ❤️
+    </p>
 </div>
 
 <div class="card">
     <h2>💕 Мы вместе</h2>
-    <div class="counter">
-        Уже 2 недели ❤️
+    <div class="counter" id="daysCounter">
+        Загрузка...
     </div>
 </div>
 
 <div class="card">
     <h2>🌹 Любимые вещи Зайки</h2>
-
     <ul>
         <li>🤍 Белый цвет</li>
         <li>🌹 Бордовые розы</li>
@@ -136,26 +129,90 @@ h1{
 </div>
 
 <div class="card">
+    <h2>❤️ Почему я тебя люблю</h2>
+
+    <p id="loveText">
+        Нажми кнопку ниже ❤️
+    </p>
+
+    <button class="btn" onclick="randomLove()">
+        Узнать ❤️
+    </button>
+</div>
+
+<div class="card">
     <button class="btn" onclick="showLove()">
         Нажми сюда ❤️
     </button>
 </div>
 
 <script>
+
 function showLove(){
-    alert("Зайка, ты очень важна для меня ❤️");
+    alert("Карина ❤️ Ты очень важна для меня!");
 }
 
-for(let i=0;i<25;i++){
-    let heart=document.createElement("div");
-    heart.innerHTML="❤️";
-    heart.className="heart";
-    heart.style.left=Math.random()*100+"vw";
-    heart.style.animationDelay=Math.random()*6+"s";
-    heart.style.fontSize=(20+Math.random()*20)+"px";
-    document.body.appendChild(heart);
+const reasons = [
+"Ты делаешь мой день лучше ❤️",
+"У тебя красивая улыбка 😊",
+"С тобой интересно общаться 🥰",
+"Ты особенная 🌹",
+"Ты очень важна для меня ❤️",
+"Ты умеешь поднимать настроение 💕",
+"С тобой приятно проводить время ❤️"
+];
+
+function randomLove(){
+    document.getElementById("loveText").innerText =
+    reasons[Math.floor(Math.random()*reasons.length)];
 }
+
+/* Дата начала отношений */
+const startDate = new Date("2026-05-20");
+
+const now = new Date();
+
+const days = Math.floor(
+    (now - startDate) / (1000*60*60*24)
+);
+
+document.getElementById("daysCounter").innerText =
+"Уже " + days + " дней ❤️";
+
+/* Сердечки при клике */
+document.addEventListener("click", function(e){
+
+    let heart = document.createElement("div");
+
+    heart.innerHTML = "❤️";
+    heart.className = "heart";
+
+    heart.style.left = e.clientX + "px";
+    heart.style.top = e.clientY + "px";
+    heart.style.fontSize = "25px";
+
+    document.body.appendChild(heart);
+
+    let y = 0;
+
+    const anim = setInterval(() => {
+        y -= 3;
+        heart.style.transform =
+        `translateY(${y}px)`;
+
+        heart.style.opacity =
+        1 + y / 100;
+
+        if(y < -100){
+            clearInterval(anim);
+            heart.remove();
+        }
+    },10);
+});
+
 </script>
 
 </body>
 </html>
+```
+
