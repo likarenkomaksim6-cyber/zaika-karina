@@ -7,58 +7,49 @@
 <title>Моя Зайка Карина ❤️</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
 body{
+    margin:0;
     font-family:Arial,sans-serif;
-    background:linear-gradient(135deg,#fff,#ffe6ea);
+    background:linear-gradient(135deg,#fff0f3,#ffe5ec);
     color:#333;
-    overflow-x:hidden;
-    min-height:100vh;
 }
 
 header{
     text-align:center;
-    padding:60px 20px;
+    padding:50px 20px;
 }
 
 h1{
-    font-size:2.5rem;
-    margin-bottom:10px;
+    margin:0;
+    font-size:42px;
 }
 
 .subtitle{
-    font-size:1.2rem;
+    font-size:18px;
+    margin-top:10px;
 }
 
 .card{
-    background:rgba(255,255,255,0.75);
-    backdrop-filter:blur(10px);
-    margin:15px;
-    padding:25px;
+    background:white;
+    margin:20px;
+    padding:20px;
     border-radius:20px;
-    box-shadow:0 5px 20px rgba(0,0,0,0.08);
-    transition:0.3s;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
 }
 
-.card:hover{
-    transform:translateY(-5px);
+.card h2{
+    margin-top:0;
 }
 
 .btn{
     width:100%;
-    border:none;
-    background:linear-gradient(45deg,#ff4d6d,#a00028);
-    color:white;
     padding:15px;
+    border:none;
     border-radius:12px;
+    background:#ff4d6d;
+    color:white;
     font-size:18px;
     cursor:pointer;
-    margin-top:10px;
 }
 
 .btn:hover{
@@ -66,24 +57,38 @@ h1{
 }
 
 .counter{
-    font-size:1.3rem;
-    text-align:center;
-    margin-top:10px;
+    font-size:22px;
     font-weight:bold;
+    text-align:center;
 }
 
-ul{
-    padding-left:20px;
+#loveText{
+    margin-bottom:15px;
+    font-size:18px;
 }
 
-li{
-    margin:8px 0;
+footer{
+    text-align:center;
+    padding:30px;
+    color:#666;
 }
 
 .heart{
     position:fixed;
+    font-size:25px;
     pointer-events:none;
-    z-index:999;
+    animation:floatUp 1s linear forwards;
+}
+
+@keyframes floatUp{
+    from{
+        opacity:1;
+        transform:translateY(0);
+    }
+    to{
+        opacity:0;
+        transform:translateY(-120px);
+    }
 }
 </style>
 </head>
@@ -91,35 +96,26 @@ li{
 
 <header>
     <h1>❤️ Моя Зайка Карина ❤️</h1>
-    <p class="subtitle">От Саши для самой лучшей 🥰</p>
+    <p class="subtitle">Самой лучшей девушке 🥰</p>
 </header>
-
-<div class="card">
-    <h2>🤍 О Карине</h2>
-    <p>
-        Карина — особенная девушка.
-        Она любит белый цвет, бордовые розы 🌹,
-        мотоциклы 🏍️ и умеет делать дни лучше.
-    </p>
-</div>
 
 <div class="card">
     <h2>💌 Послание</h2>
     <p>
         Спасибо, что ты есть в моей жизни.
-        Каждый день рядом с тобой становится лучше ❤️
+        Ты делаешь мои дни лучше и даришь много счастливых моментов ❤️
     </p>
 </div>
 
 <div class="card">
     <h2>💕 Мы вместе</h2>
-    <div class="counter" id="daysCounter">
+    <div id="counter" class="counter">
         Загрузка...
     </div>
 </div>
 
 <div class="card">
-    <h2>🌹 Любимые вещи Зайки</h2>
+    <h2>🌹 Любимые вещи Карины</h2>
     <ul>
         <li>🤍 Белый цвет</li>
         <li>🌹 Бордовые розы</li>
@@ -135,84 +131,75 @@ li{
         Нажми кнопку ниже ❤️
     </p>
 
-    <button class="btn" onclick="randomLove()">
+    <button class="btn" onclick="showReason()">
         Узнать ❤️
     </button>
 </div>
 
 <div class="card">
-    <button class="btn" onclick="showLove()">
+    <button class="btn" onclick="showMessage()">
         Нажми сюда ❤️
     </button>
 </div>
 
-<script>
+<footer>
+    Сделано с ❤️
+</footer>
 
-function showLove(){
+<script>
+var reasons = [
+"Ты делаешь мой день лучше ❤️",
+"У тебя красивая улыбка 😊",
+"Ты особенная 🌹",
+"С тобой интересно общаться 🥰",
+"Ты очень важна для меня ❤️",
+"Ты умеешь поднимать настроение 💕"
+];
+
+function showReason(){
+    var randomIndex = Math.floor(Math.random() * reasons.length);
+    document.getElementById("loveText").innerText = reasons[randomIndex];
+}
+
+function showMessage(){
     alert("Карина ❤️ Ты очень важна для меня!");
 }
 
-const reasons = [
-"Ты делаешь мой день лучше ❤️",
-"У тебя красивая улыбка 😊",
-"С тобой интересно общаться 🥰",
-"Ты особенная 🌹",
-"Ты очень важна для меня ❤️",
-"Ты умеешь поднимать настроение 💕",
-"С тобой приятно проводить время ❤️"
-];
+/* УКАЖИ СВОЮ ДАТУ */
+var startDate = new Date("2026-05-20");
+var today = new Date();
 
-function randomLove(){
-    document.getElementById("loveText").innerText =
-    reasons[Math.floor(Math.random()*reasons.length)];
+var difference = today.getTime() - startDate.getTime();
+var days = Math.floor(difference / (1000 * 60 * 60 * 24));
+
+if(days < 0){
+    document.getElementById("counter").innerText =
+    "Укажи правильную дату ❤️";
+}else{
+    document.getElementById("counter").innerText =
+    "Уже " + days + " дней вместе ❤️";
 }
 
-/* Дата начала отношений */
-const startDate = new Date("2026-05-20");
+document.addEventListener("click", function(event){
 
-const now = new Date();
-
-const days = Math.floor(
-    (now - startDate) / (1000*60*60*24)
-);
-
-document.getElementById("daysCounter").innerText =
-"Уже " + days + " дней ❤️";
-
-/* Сердечки при клике */
-document.addEventListener("click", function(e){
-
-    let heart = document.createElement("div");
-
-    heart.innerHTML = "❤️";
+    var heart = document.createElement("div");
     heart.className = "heart";
+    heart.innerHTML = "❤️";
 
-    heart.style.left = e.clientX + "px";
-    heart.style.top = e.clientY + "px";
-    heart.style.fontSize = "25px";
+    heart.style.left = event.clientX + "px";
+    heart.style.top = event.clientY + "px";
 
     document.body.appendChild(heart);
 
-    let y = 0;
+    setTimeout(function(){
+        heart.remove();
+    },1000);
 
-    const anim = setInterval(() => {
-        y -= 3;
-        heart.style.transform =
-        `translateY(${y}px)`;
-
-        heart.style.opacity =
-        1 + y / 100;
-
-        if(y < -100){
-            clearInterval(anim);
-            heart.remove();
-        }
-    },10);
 });
-
 </script>
 
 </body>
 </html>
 ```
+
 
